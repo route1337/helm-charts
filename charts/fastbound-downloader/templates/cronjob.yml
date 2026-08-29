@@ -42,8 +42,11 @@ spec:
                 subPath: settings.json
                 readOnly: true
               - mountPath: "/books/"
-                name: {{ .Values.name }}-books
+                name: {{ .Values.name }}-files
                 subPath: {{ .Values.nfs.nfsSubPath }}/books
+              - mountPath: "/attachments/"
+                name: {{ .Values.name }}-files
+                subPath: {{ .Values.nfs.nfsSubPath }}/attachments
           volumes:
             - name: secret-config
               secret:
