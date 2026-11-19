@@ -9,6 +9,7 @@ nfs:
 
 ingress:
   enabled: true
+  className: nginx
   domain: phpipam.contoso.com
   certManager: true
   certIssuer: letsencrypt-prod

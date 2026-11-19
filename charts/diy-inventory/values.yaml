@@ -1,6 +1,10 @@
 config:
   serviceName: inventory
   enableNetworkPolicy: true
+  # Namespaces allowed to reach the NocoDB UI when the NetworkPolicy is enabled
+  uiAllowedNamespaces:
+    - ingress-nginx
+    - cloudflare
   database:
     fsGroup: 999
     runAsUser: 999
@@ -20,6 +24,7 @@ config:
 
 ingress:
   enabled: true
+  className: nginx
   domain: gundb.contoso.com
   certManager: true
   certIssuer: letsencrypt-prod
