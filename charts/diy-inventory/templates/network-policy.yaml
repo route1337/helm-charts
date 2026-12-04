@@ -36,7 +36,8 @@ spec:
             matchExpressions:
               - key: kubernetes.io/metadata.name
                 operator: In
-                values: [ "ingress-nginx", "cloudflare" ]
+                values:
+                  {{- toYaml .Values.config.uiAllowedNamespaces | nindent 18 }}
       ports:
         - protocol: TCP
           port: 8080

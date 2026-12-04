@@ -11,6 +11,8 @@ debugging:
 
 ingress:
   enabled: false
+  className: nginx
   domain: debugging.contoso.com
   certManager: true
   certIssuer: letsencrypt-prod
+  annotations: {}

@@ -12,4 +12,5 @@ As usual the MySQL password works better without special characters
 Network Policy
 --------------
 By default, the NetworkPolicies are enabled. One restricts DB access just to the NocoDB application.  
-The other permits only Cloudflared and Ingress NginX in to the NocoDB service.
+The other permits only the namespaces in `config.uiAllowedNamespaces` in to the NocoDB service.  
+By default those are `ingress-nginx` and `cloudflare`. If your ingress controller runs elsewhere (for example Traefik in `traefik`), list its namespace there.
